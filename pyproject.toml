@@ -1,0 +1,10 @@
+[project]
+name = "jev-dspy"
+version = "0.1.0"
+description = "DSPy vs Jev on kmad/aie's facility-support GEPA example"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "dspy>=3.5",
+    "typesafe-sdk",
+    "python-dotenv",
+]

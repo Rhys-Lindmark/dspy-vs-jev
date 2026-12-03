@@ -1,0 +1,93 @@
+"""Pack results/*.json into the data file for ai.rhyslindmark.com/dspy.
+
+    uv run python build_page.py --out data.json
+    uv run python build_page.py   # default: the website's public/dspy/data.json, next to this repo
+
+Lanes whose results file doesn't exist yet are left out.
+"""
+
+import argparse
+import json
+from datetime import date
+from pathlib import Path
+
+from common import CATEGORIES, HERE, RESULTS, load_splits
+from questions import QUESTIONS
+
+SITE_OUT = HERE.parent.parent / "rhyslindmark-website" / "public" / "dspy" / "data.json"
+
+LANES = [
+    ("dspy_baseline", "dspy_baseline.json", "DSPy", "kmad's program: 3 ChainOfThought modules, no optimization"),
+    ("dspy_gepa", "dspy_gepa.json", "DSPy + GEPA", "The same program after GEPA rewrote its 3 prompts using the 132 train/val emails"),
+    ("jev", "jev.json", "Jev", "12 typed questions in 1 request, written once, no optimization"),
+    ("jev_tuned", "jev_tuned.json", "Jev + learned thresholds", "The same Jev answers; code learned a threshold per category and a weight per label from the 132 train/val emails"),
+]
+
+
+def main(out_path):
+    _, _, test = load_splits()
+    lanes, preds = [], {}
+    for key, file, name, about in LANES:
+        path = RESULTS / file
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text())
+        s = data["summary"]
+        rows = {r["id"]: r for r in data["rows"]}
+        preds[key] = rows
+        per_cat = {
+            c: sum((c in (rows[t["id"]].get("pred") or {}).get("categories", [])) == t["gold"]["categories"][c] for t in test) / len(test)
+            for c in CATEGORIES
+        }
+        lanes.append({
+            "key": key,
+            "name": name,
+            "about": about,
+            "model": s["model"].removeprefix("openrouter/"),
+            "n": s["n"],
+            "errors": s["errors"],
+            "score": s["score"],
+            "parts": s["parts"],
+            "calls_per_email": s["calls_per_email"],
+            "median_latency_s": s["median_latency_s"],
+            "tokens_in_per_email": s["tokens_in"] / s["n"],
+            "tokens_out_per_email": s["tokens_out"] / s["n"],
+            "cost_per_1k_usd": s["cost_usd"] / s["n"] * 1000,
+            "optimization": s.get("optimization"),
+            "per_category": per_cat,
+            "prompts": data.get("prompts"),
+        })
+
+    emails = []
+    for t in test:
+        e = {"id": t["id"], "message": t["message"], "gold": {
+            "urgency": t["gold"]["urgency"],
+            "sentiment": t["gold"]["sentiment"],
+            "categories": [c for c in CATEGORIES if t["gold"]["categories"][c]],
+        }, "pred": {}}
+        for key, rows in preds.items():
+            r = rows[t["id"]]
+            e["pred"][key] = r.get("pred") or {"error": r.get("error")}
+            if key == "jev":
+                e["jev_probs"] = r.get("probs")
+        emails.append(e)
+
+    tuned = json.loads((RESULTS / "jev_tuned.json").read_text()) if (RESULTS / "jev_tuned.json").exists() else {}
+    page = {
+        "generated": date.today().isoformat(),
+        "categories": CATEGORIES,
+        "lanes": lanes,
+        "jev_questions": QUESTIONS,
+        "jev_thresholds": tuned.get("thresholds"),
+        "jev_weights": tuned.get("weights"),
+        "emails": emails,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(page, separators=(",", ":")))
+    print(f"wrote {out_path} ({out_path.stat().st_size // 1024} KB, lanes: {[l['key'] for l in lanes]})")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=SITE_OUT)
+    main(ap.parse_args().out)
