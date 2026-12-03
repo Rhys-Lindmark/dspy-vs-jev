@@ -2,6 +2,7 @@
 
     uv run python run_jev.py                # test set (what the page reports)
     uv run python run_jev.py --split train  # train/val feed tune_jev.py
+    uv run python run_jev.py --v2           # the questions rewritten from train emails
     uv run python run_jev.py --limit 3      # smoke test
 
 A failed call is recorded as an error and counted as a miss, never as an answer.
@@ -14,7 +15,7 @@ import time
 from typesafe_sdk import AsyncTypeSafeClient
 
 from common import CATEGORIES, JEV_MODEL, JEV_PRICE_PER_M, cost, load_splits, score, score_parts, write_json
-from questions import CATEGORY_YES, QUESTIONS, VERSION
+from questions import CATEGORY_YES, QUESTIONS, QUESTIONS_V2, VERSION, VERSION_V2
 
 
 def decide(answers):
@@ -26,11 +27,11 @@ def decide(answers):
     }
 
 
-async def one(client, sem, item):
+async def one(client, sem, item, questions):
     async with sem:
         t = time.perf_counter()
         try:
-            r = await client.system_one({"message": item["message"]}, QUESTIONS)
+            r = await client.system_one({"message": item["message"]}, questions)
         except Exception as e:  # surfaced, not treated as an answer
             return {"id": item["id"], "error": f"{type(e).__name__}: {e}", "score": 0.0}
         latency = time.perf_counter() - t
@@ -52,23 +53,24 @@ async def one(client, sem, item):
     }
 
 
-async def main(split, limit):
+async def main(split, limit, v2):
+    questions, version = (QUESTIONS_V2, VERSION_V2) if v2 else (QUESTIONS, VERSION)
     test = dict(zip(("train", "val", "test"), load_splits()))[split]
     test = test[:limit] if limit else test
     sem = asyncio.Semaphore(8)
     async with AsyncTypeSafeClient(model=JEV_MODEL) as client:
         t = time.perf_counter()
-        rows = await asyncio.gather(*(one(client, sem, it) for it in test))
+        rows = await asyncio.gather(*(one(client, sem, it, questions) for it in test))
         wall = time.perf_counter() - t
 
     ok = [r for r in rows if "error" not in r]
     tin = sum(r["tokens_in"] for r in ok)
     tout = sum(r["tokens_out"] for r in ok)
     summary = {
-        "lane": "jev",
+        "lane": "jev_v2" if v2 else "jev",
         "split": split,
         "model": JEV_MODEL,
-        "questions_version": VERSION,
+        "questions_version": version,
         "n": len(rows),
         "errors": len(rows) - len(ok),
         "score": sum(r["score"] for r in rows) / len(rows),
@@ -85,12 +87,14 @@ async def main(split, limit):
         if "error" in r:
             print("ERROR", r["id"], r["error"])
     if not limit:
-        write_json("jev.json" if split == "test" else f"jev_{split}.json", {"summary": summary, "questions": QUESTIONS, "rows": rows})
+        stem = "jev_v2" if v2 else "jev"
+        write_json(f"{stem}.json" if split == "test" else f"{stem}_{split}.json", {"summary": summary, "questions": questions, "rows": rows})
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["train", "val", "test"], default="test")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--v2", action="store_true")
     a = ap.parse_args()
-    asyncio.run(main(a.split, a.limit))
+    asyncio.run(main(a.split, a.limit, a.v2))

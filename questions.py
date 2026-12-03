@@ -92,3 +92,65 @@ QUESTIONS = {
         "The message is only about cleaning, a specific repair, or a question that doesn't involve running the facility.",
     ),
 }
+
+
+# --- v2: seven questions rewritten after reading the 66 train emails ---
+#
+# Rule: rewrite any question that was wrong on 8 or more train emails at the
+# plain cut-offs. Only the train split was read; val was checked once
+# afterwards and test only after that. The other five questions are unchanged.
+# What the train emails showed:
+# - urgency follows what the sender says ("urgent", "immediate attention"),
+#   not how serious the problem is;
+# - most emails open with praise, so "feedback", "facility management" and
+#   "routine maintenance" fired on ordinary requests;
+# - specialized cleaning includes concerns about cleaning products and methods.
+
+VERSION_V2 = "q2"
+
+QUESTIONS_V2 = dict(QUESTIONS)
+QUESTIONS_V2.update({
+    "urgency": {
+        "type": "choice",
+        "instructions": "How urgent does the sender of `message` say their request is?",
+        "criteria": {
+            "low": "The sender asks for information, advice or a change with no time pressure, and nothing is currently going wrong.",
+            "medium": "The sender reports a problem or wants work done, such as a visit for something that isn't working right, without calling it urgent.",
+            "high": "The sender says the matter is urgent or needs immediate attention, whatever the cause.",
+        },
+    },
+    "sentiment": {
+        "type": "choice",
+        "instructions": "What is the overall sentiment of the sender of `message` toward ProCare?",
+        "criteria": {
+            "positive": "Praise, gratitude or enthusiasm for ProCare is a main theme of the message, beyond a polite opening and closing.",
+            "neutral": "The sender is mainly asking or requesting something; any compliments are a brief courtesy.",
+            "negative": "The sender is unhappy, frustrated, disappointed or worried about ProCare's service.",
+        },
+    },
+    "routine_maintenance_requests": noul(
+        "Does `message` ask ProCare to do routine or scheduled maintenance on building systems or equipment, such as heating, cooling, plumbing or electrical?",
+        "The sender wants a technician for upkeep, an inspection or a non-urgent repair.",
+        "The sender wants cleaning, training, information about services, or an emergency repair.",
+    ),
+    "quality_and_safety_concerns": noul(
+        "Does the sender of `message` say something is unsafe or unhealthy, or that ProCare's work was poor?",
+        "The sender raises a hazard, a health risk such as mold or harsh chemicals, or poor quality of work done.",
+        "The sender reports a breakdown or requests work without saying that anyone's safety or the quality of past work is at issue.",
+    ),
+    "specialized_cleaning_services": noul(
+        "Does `message` involve cleaning beyond regular janitorial service, or the products and methods ProCare's cleaners use?",
+        "The sender requests, asks about or raises a concern about deep, specialized or eco-friendly cleaning, or about cleaning products and methods.",
+        "Cleaning doesn't come up, or only the timing of regular cleaning does.",
+    ),
+    "customer_feedback_and_complaints": noul(
+        "Is giving feedback on ProCare's past work, or complaining about it, a main purpose of `message`?",
+        "The sender writes to complain, report dissatisfaction, or give feedback on specific work ProCare did.",
+        "The sender writes mainly to request, schedule or ask about something; praise or thanks for past service is a courtesy.",
+    ),
+    "facility_management_issues": noul(
+        "Is `message` about facility management itself: running or coordinating a building's operations and services as a whole?",
+        "The sender asks about, or has a problem with, how the facility is managed or coordinated, or ProCare's facility management service.",
+        "The message is about one repair, maintenance job, cleaning job or safety issue, without raising how the facility is managed overall.",
+    ),
+})

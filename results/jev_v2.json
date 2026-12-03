@@ -1,0 +1,3225 @@
+{
+ "summary": {
+  "lane": "jev_v2",
+  "split": "test",
+  "model": "jev-1.14.0",
+  "questions_version": "q2",
+  "n": 68,
+  "errors": 0,
+  "score": 0.8647058823529411,
+  "parts": {
+   "urgency": 0.9558823529411765,
+   "sentiment": 0.7352941176470589,
+   "categories": 0.9029411764705882
+  },
+  "calls_per_email": 1,
+  "median_latency_s": 0.084,
+  "wall_s": 0.8,
+  "tokens_in": 106991,
+  "tokens_out": 19924,
+  "cost_usd": 0.004493622
+ },
+ "questions": {
+  "urgency": {
+   "type": "choice",
+   "instructions": "How urgent does the sender of `message` say their request is?",
+   "criteria": {
+    "low": "The sender asks for information, advice or a change with no time pressure, and nothing is currently going wrong.",
+    "medium": "The sender reports a problem or wants work done, such as a visit for something that isn't working right, without calling it urgent.",
+    "high": "The sender says the matter is urgent or needs immediate attention, whatever the cause."
+   }
+  },
+  "sentiment": {
+   "type": "choice",
+   "instructions": "What is the overall sentiment of the sender of `message` toward ProCare?",
+   "criteria": {
+    "positive": "Praise, gratitude or enthusiasm for ProCare is a main theme of the message, beyond a polite opening and closing.",
+    "neutral": "The sender is mainly asking or requesting something; any compliments are a brief courtesy.",
+    "negative": "The sender is unhappy, frustrated, disappointed or worried about ProCare's service."
+   }
+  },
+  "emergency_repair_services": {
+   "type": "noul",
+   "instructions": "Does `message` ask for an emergency repair?",
+   "criteria": {
+    "true": "Something is broken and must be fixed right away, such as a burst pipe, a power outage or a failed heating or cooling system.",
+    "false": "Any repair mentioned can wait for a normal appointment, or no repair is requested."
+   }
+  },
+  "routine_maintenance_requests": {
+   "type": "noul",
+   "instructions": "Does `message` ask ProCare to do routine or scheduled maintenance on building systems or equipment, such as heating, cooling, plumbing or electrical?",
+   "criteria": {
+    "true": "The sender wants a technician for upkeep, an inspection or a non-urgent repair.",
+    "false": "The sender wants cleaning, training, information about services, or an emergency repair."
+   }
+  },
+  "quality_and_safety_concerns": {
+   "type": "noul",
+   "instructions": "Does the sender of `message` say something is unsafe or unhealthy, or that ProCare's work was poor?",
+   "criteria": {
+    "true": "The sender raises a hazard, a health risk such as mold or harsh chemicals, or poor quality of work done.",
+    "false": "The sender reports a breakdown or requests work without saying that anyone's safety or the quality of past work is at issue."
+   }
+  },
+  "specialized_cleaning_services": {
+   "type": "noul",
+   "instructions": "Does `message` involve cleaning beyond regular janitorial service, or the products and methods ProCare's cleaners use?",
+   "criteria": {
+    "true": "The sender requests, asks about or raises a concern about deep, specialized or eco-friendly cleaning, or about cleaning products and methods.",
+    "false": "Cleaning doesn't come up, or only the timing of regular cleaning does."
+   }
+  },
+  "general_inquiries": {
+   "type": "noul",
+   "instructions": "Is `message` a general question about the company's services, policies or prices?",
+   "criteria": {
+    "true": "The sender is asking for information.",
+    "false": "The sender reports a problem, books specific work, or gives feedback, without asking for general information."
+   }
+  },
+  "sustainability_and_environmental_practices": {
+   "type": "noul",
+   "instructions": "Does `message` discuss sustainability or environmental practices?",
+   "criteria": {
+    "true": "The sender asks about or comments on eco-friendly products, energy use, waste, recycling or other green practices.",
+    "false": "Environmental topics don't come up."
+   }
+  },
+  "training_and_support_requests": {
+   "type": "noul",
+   "instructions": "Does `message` ask for training or support for the sender's own staff or team?",
+   "criteria": {
+    "true": "The sender wants training sessions, instructions, or help using a system or service.",
+    "false": "The sender asks for work to be done for them, with no training or support for their team."
+   }
+  },
+  "cleaning_services_scheduling": {
+   "type": "noul",
+   "instructions": "Does `message` ask to book, reschedule or cancel a cleaning service?",
+   "criteria": {
+    "true": "The sender wants to set or change when cleaning happens.",
+    "false": "The timing of a cleaning service doesn't come up."
+   }
+  },
+  "customer_feedback_and_complaints": {
+   "type": "noul",
+   "instructions": "Is giving feedback on ProCare's past work, or complaining about it, a main purpose of `message`?",
+   "criteria": {
+    "true": "The sender writes to complain, report dissatisfaction, or give feedback on specific work ProCare did.",
+    "false": "The sender writes mainly to request, schedule or ask about something; praise or thanks for past service is a courtesy."
+   }
+  },
+  "facility_management_issues": {
+   "type": "noul",
+   "instructions": "Is `message` about facility management itself: running or coordinating a building's operations and services as a whole?",
+   "criteria": {
+    "true": "The sender asks about, or has a problem with, how the facility is managed or coordinated, or ProCare's facility management service.",
+    "false": "The message is about one repair, maintenance job, cleaning job or safety issue, without raising how the facility is managed overall."
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": 31,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.98,
+     "neutral": 0.02,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.88,
+     "general_inquiries": 0.83,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.38,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.59
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.188,
+   "tokens_in": 1510,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 74,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.03,
+     "medium": 0.96,
+     "high": 0.01
+    },
+    "sentiment": {
+     "positive": 0.84,
+     "neutral": 0.16,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.05,
+     "routine_maintenance_requests": 0.91,
+     "quality_and_safety_concerns": 0.31,
+     "specialized_cleaning_services": 0.21,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.06,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.24,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.09
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.134,
+   "tokens_in": 1561,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 191,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 1.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.55,
+     "neutral": 0.45,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.05,
+     "routine_maintenance_requests": 0.91,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.06,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.04,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.09
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.131,
+   "tokens_in": 1530,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 27,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.98,
+     "neutral": 0.02,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.84,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.58,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.07,
+     "facility_management_issues": 0.67
+    }
+   },
+   "score": 0.8666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.6
+   },
+   "latency_s": 0.144,
+   "tokens_in": 1628,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 125,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.99,
+     "medium": 0.01,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.04,
+     "neutral": 0.95,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.94,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.06,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.5
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.139,
+   "tokens_in": 1584,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 198,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 1.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.01,
+     "negative": 0.99
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.98,
+     "specialized_cleaning_services": 0.93,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.01,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.67,
+     "customer_feedback_and_complaints": 0.91,
+     "facility_management_issues": 0.06
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.137,
+   "tokens_in": 1573,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 81,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.99,
+     "medium": 0.01,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.56,
+     "neutral": 0.44,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.95,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.72,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.14
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.166,
+   "tokens_in": 1569,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 20,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "cleaning_services_scheduling",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.0,
+     "negative": 1.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.05,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.21,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.02,
+     "sustainability_and_environmental_practices": 0.01,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.9,
+     "customer_feedback_and_complaints": 0.87,
+     "facility_management_issues": 0.42
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.136,
+   "tokens_in": 1514,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 155,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.27,
+     "neutral": 0.73,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.97,
+     "training_and_support_requests": 0.07,
+     "cleaning_services_scheduling": 0.06,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.14
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.071,
+   "tokens_in": 1586,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 114,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.27,
+     "neutral": 0.73,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.92,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.86
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1607,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 139,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.95,
+     "neutral": 0.05,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.06,
+     "general_inquiries": 0.89,
+     "sustainability_and_environmental_practices": 0.83,
+     "training_and_support_requests": 0.28,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.93
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.079,
+   "tokens_in": 1577,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 36,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.93,
+     "negative": 0.07
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.98,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.15
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.092,
+   "tokens_in": 1561,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 61,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.16,
+     "medium": 0.84,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.93,
+     "neutral": 0.07,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.82,
+     "quality_and_safety_concerns": 0.68,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.39,
+     "facility_management_issues": 0.14
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.093,
+   "tokens_in": 1539,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 56,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "sustainability_and_environmental_practices",
+     "cleaning_services_scheduling",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.98,
+     "medium": 0.02,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.81,
+     "neutral": 0.19,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.21,
+     "sustainability_and_environmental_practices": 0.98,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.93,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.51
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.082,
+   "tokens_in": 1611,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 145,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.04,
+     "medium": 0.96,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.34,
+     "neutral": 0.66,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.98,
+     "quality_and_safety_concerns": 0.04,
+     "specialized_cleaning_services": 0.33,
+     "general_inquiries": 0.06,
+     "sustainability_and_environmental_practices": 0.05,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.47,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.11
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1580,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 48,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.08,
+     "neutral": 0.92,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.93,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.54
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.099,
+   "tokens_in": 1618,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 16,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.96,
+     "medium": 0.04,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.98,
+     "neutral": 0.02,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.03,
+     "general_inquiries": 0.2,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.97,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.07
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.079,
+   "tokens_in": 1504,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 83,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "specialized_cleaning_services",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.96,
+     "high": 0.04
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.0,
+     "negative": 1.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.96,
+     "specialized_cleaning_services": 0.56,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.05,
+     "customer_feedback_and_complaints": 0.96,
+     "facility_management_issues": 0.26
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.164,
+   "tokens_in": 1605,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 62,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.03,
+     "medium": 0.96,
+     "high": 0.01
+    },
+    "sentiment": {
+     "positive": 0.13,
+     "neutral": 0.74,
+     "negative": 0.13
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.91,
+     "quality_and_safety_concerns": 0.52,
+     "specialized_cleaning_services": 0.01,
+     "general_inquiries": 0.07,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.15,
+     "facility_management_issues": 0.11
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.096,
+   "tokens_in": 1562,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 85,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.99,
+     "medium": 0.01,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.38,
+     "neutral": 0.62,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.1,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.98,
+     "training_and_support_requests": 0.96,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.98
+    }
+   },
+   "score": 0.5666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.082,
+   "tokens_in": 1647,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 126,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.53,
+     "medium": 0.47,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.59,
+     "neutral": 0.41,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.04,
+     "general_inquiries": 0.63,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.95,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.081,
+   "tokens_in": 1524,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 0,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.61,
+     "neutral": 0.39,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.96,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.05
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.103,
+   "tokens_in": 1585,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 102,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.24,
+     "medium": 0.76,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.63,
+     "neutral": 0.37,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.9,
+     "general_inquiries": 0.18,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.97,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.21
+    }
+   },
+   "score": 0.3,
+   "parts": {
+    "urgency": 0.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.091,
+   "tokens_in": 1522,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 23,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "neutral",
+    "categories": [
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.34,
+     "neutral": 0.66,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.04,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.03,
+     "general_inquiries": 0.06,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.98,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.91
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.092,
+   "tokens_in": 1589,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 3,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "neutral",
+    "categories": [
+     "emergency_repair_services"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.43,
+     "neutral": 0.56,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.84,
+     "routine_maintenance_requests": 0.06,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.089,
+   "tokens_in": 1523,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 140,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.95,
+     "medium": 0.05,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.02,
+     "neutral": 0.98,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.17,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.89,
+     "sustainability_and_environmental_practices": 0.28,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.05,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.074,
+   "tokens_in": 1572,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 15,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "sustainability_and_environmental_practices",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.75,
+     "medium": 0.25,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.94,
+     "neutral": 0.06,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.16,
+     "sustainability_and_environmental_practices": 0.95,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.89,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.38
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.071,
+   "tokens_in": 1605,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 195,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.19,
+     "medium": 0.81,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.96,
+     "neutral": 0.04,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.71,
+     "general_inquiries": 0.07,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.98,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.1
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.088,
+   "tokens_in": 1581,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 133,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.31,
+     "medium": 0.69,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.13,
+     "neutral": 0.83,
+     "negative": 0.04
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.05,
+     "quality_and_safety_concerns": 0.21,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.21,
+     "sustainability_and_environmental_practices": 0.01,
+     "training_and_support_requests": 0.11,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.74,
+     "facility_management_issues": 0.96
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 0.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.086,
+   "tokens_in": 1514,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 113,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "specialized_cleaning_services",
+     "cleaning_services_scheduling",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.29,
+     "negative": 0.71
+    },
+    "categories": {
+     "emergency_repair_services": 0.06,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.5,
+     "specialized_cleaning_services": 0.97,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.03,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.91,
+     "customer_feedback_and_complaints": 0.53,
+     "facility_management_issues": 0.22
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.076,
+   "tokens_in": 1601,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 190,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.34,
+     "neutral": 0.66,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.05,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.87,
+     "training_and_support_requests": 0.5,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.93
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.097,
+   "tokens_in": 1471,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 141,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.01,
+     "neutral": 0.22,
+     "negative": 0.77
+    },
+    "categories": {
+     "emergency_repair_services": 0.45,
+     "routine_maintenance_requests": 0.43,
+     "quality_and_safety_concerns": 0.98,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.04,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.75,
+     "facility_management_issues": 0.46
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.074,
+   "tokens_in": 1576,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 52,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.26,
+     "neutral": 0.74,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.01,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.82
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.086,
+   "tokens_in": 1594,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 163,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.09,
+     "neutral": 0.91,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.14,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.98
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.083,
+   "tokens_in": 1577,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 156,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.0,
+     "negative": 1.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.99,
+     "specialized_cleaning_services": 0.19,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.97,
+     "facility_management_issues": 0.31
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.082,
+   "tokens_in": 1513,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 80,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.95,
+     "medium": 0.05,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.95,
+     "neutral": 0.05,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.99,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.2,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.11
+    }
+   },
+   "score": 0.3333333333333333,
+   "parts": {
+    "urgency": 0.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.069,
+   "tokens_in": 1524,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 111,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.04,
+     "medium": 0.96,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.69,
+     "neutral": 0.31,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.98,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.1,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.04,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.35,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.072,
+   "tokens_in": 1555,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 90,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.98,
+     "neutral": 0.02,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.85,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.52
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.086,
+   "tokens_in": 1593,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 175,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.87,
+     "high": 0.13
+    },
+    "sentiment": {
+     "positive": 0.02,
+     "neutral": 0.97,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.17,
+     "routine_maintenance_requests": 0.82,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.03,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.05,
+     "customer_feedback_and_complaints": 0.07,
+     "facility_management_issues": 0.09
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1585,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 143,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "positive",
+    "categories": [
+     "emergency_repair_services"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.9,
+     "neutral": 0.1,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.89,
+     "routine_maintenance_requests": 0.04,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1557,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 120,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.16,
+     "medium": 0.84,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.27,
+     "negative": 0.73
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.04,
+     "quality_and_safety_concerns": 0.94,
+     "specialized_cleaning_services": 0.34,
+     "general_inquiries": 0.24,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.09,
+     "cleaning_services_scheduling": 0.04,
+     "customer_feedback_and_complaints": 0.74,
+     "facility_management_issues": 0.54
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.083,
+   "tokens_in": 1571,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 84,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.97,
+     "neutral": 0.03,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.35,
+     "general_inquiries": 0.79,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.76,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.76
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.086,
+   "tokens_in": 1562,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 18,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "neutral",
+    "categories": [
+     "emergency_repair_services",
+     "quality_and_safety_concerns"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.01,
+     "neutral": 0.71,
+     "negative": 0.28
+    },
+    "categories": {
+     "emergency_repair_services": 0.85,
+     "routine_maintenance_requests": 0.07,
+     "quality_and_safety_concerns": 0.98,
+     "specialized_cleaning_services": 0.01,
+     "general_inquiries": 0.02,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.01,
+     "customer_feedback_and_complaints": 0.19,
+     "facility_management_issues": 0.1
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1589,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 25,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.01,
+     "medium": 0.99,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.06,
+     "neutral": 0.94,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.97,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.15,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.06,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.38,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.077,
+   "tokens_in": 1517,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 79,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.92,
+     "neutral": 0.08,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.4,
+     "general_inquiries": 0.92,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.19,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.03,
+     "facility_management_issues": 0.56
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.074,
+   "tokens_in": 1580,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 37,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 1.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.93,
+     "neutral": 0.07,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.97,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.03,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.03,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.05,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.09
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.085,
+   "tokens_in": 1546,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 154,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 1.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.03,
+     "negative": 0.97
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.89,
+     "quality_and_safety_concerns": 0.56,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.48,
+     "facility_management_issues": 0.13
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.076,
+   "tokens_in": 1558,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 136,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.03,
+     "neutral": 0.97,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.96,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.08
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.091,
+   "tokens_in": 1574,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 64,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.0,
+     "negative": 1.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.21,
+     "routine_maintenance_requests": 0.43,
+     "quality_and_safety_concerns": 0.98,
+     "specialized_cleaning_services": 0.09,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.97,
+     "facility_management_issues": 0.93
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.08,
+   "tokens_in": 1620,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 158,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "negative",
+    "categories": [
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.03,
+     "negative": 0.97
+    },
+    "categories": {
+     "emergency_repair_services": 0.03,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.94,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.12,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.47,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.83,
+     "facility_management_issues": 0.97
+    }
+   },
+   "score": 0.6333333333333333,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1595,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 24,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.99,
+     "medium": 0.01,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.25,
+     "neutral": 0.75,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.24,
+     "general_inquiries": 0.75,
+     "sustainability_and_environmental_practices": 0.98,
+     "training_and_support_requests": 0.99,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.96
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.063,
+   "tokens_in": 1592,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 185,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.98,
+     "high": 0.02
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.03,
+     "negative": 0.97
+    },
+    "categories": {
+     "emergency_repair_services": 0.1,
+     "routine_maintenance_requests": 0.79,
+     "quality_and_safety_concerns": 0.94,
+     "specialized_cleaning_services": 0.12,
+     "general_inquiries": 0.08,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.04,
+     "customer_feedback_and_complaints": 0.88,
+     "facility_management_issues": 0.74
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.079,
+   "tokens_in": 1649,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 72,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.81,
+     "neutral": 0.18,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.09,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.09,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.93,
+     "facility_management_issues": 0.6
+    }
+   },
+   "score": 0.9,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.7
+   },
+   "latency_s": 0.088,
+   "tokens_in": 1640,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 35,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "general_inquiries",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.14,
+     "neutral": 0.86,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.12,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.94,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.97,
+     "cleaning_services_scheduling": 0.01,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.94
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.079,
+   "tokens_in": 1552,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 129,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "quality_and_safety_concerns",
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "cleaning_services_scheduling"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.08,
+     "medium": 0.77,
+     "high": 0.15
+    },
+    "sentiment": {
+     "positive": 0.44,
+     "neutral": 0.56,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.98,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.65,
+     "sustainability_and_environmental_practices": 0.95,
+     "training_and_support_requests": 0.06,
+     "cleaning_services_scheduling": 0.59,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.06
+    }
+   },
+   "score": 0.8666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.6
+   },
+   "latency_s": 0.091,
+   "tokens_in": 1589,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 55,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.15,
+     "neutral": 0.85,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.18,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.88,
+     "general_inquiries": 0.97,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.05,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.62
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.07,
+   "tokens_in": 1508,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 149,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.01,
+     "medium": 0.99,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.88,
+     "neutral": 0.12,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.04,
+     "routine_maintenance_requests": 0.97,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.04,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.06,
+     "customer_feedback_and_complaints": 0.04,
+     "facility_management_issues": 0.07
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.077,
+   "tokens_in": 1598,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 91,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "neutral",
+    "categories": [
+     "emergency_repair_services"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.09,
+     "neutral": 0.9,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.89,
+     "routine_maintenance_requests": 0.05,
+     "quality_and_safety_concerns": 0.04,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.02,
+     "sustainability_and_environmental_practices": 0.03,
+     "training_and_support_requests": 0.03,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.1
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.084,
+   "tokens_in": 1540,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 122,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "general_inquiries"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.08,
+     "neutral": 0.92,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.05,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.07,
+     "general_inquiries": 0.55,
+     "sustainability_and_environmental_practices": 0.03,
+     "training_and_support_requests": 0.45,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.02,
+     "facility_management_issues": 0.15
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.077,
+   "tokens_in": 1580,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 77,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.99,
+     "neutral": 0.01,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.06,
+     "quality_and_safety_concerns": 0.02,
+     "specialized_cleaning_services": 0.22,
+     "general_inquiries": 0.93,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.19,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.98
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.073,
+   "tokens_in": 1684,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 103,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.95,
+     "negative": 0.05
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.04,
+     "specialized_cleaning_services": 0.98,
+     "general_inquiries": 0.95,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.09,
+     "facility_management_issues": 0.98
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.068,
+   "tokens_in": 1608,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 124,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.92,
+     "high": 0.08
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.64,
+     "negative": 0.36
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.23,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.05,
+     "sustainability_and_environmental_practices": 0.01,
+     "training_and_support_requests": 0.18,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.74,
+     "facility_management_issues": 0.94
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.089,
+   "tokens_in": 1622,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 130,
+   "pred": {
+    "urgency": "high",
+    "sentiment": "positive",
+    "categories": [
+     "routine_maintenance_requests"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.0,
+     "high": 1.0
+    },
+    "sentiment": {
+     "positive": 0.71,
+     "neutral": 0.29,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.28,
+     "routine_maintenance_requests": 0.67,
+     "quality_and_safety_concerns": 0.03,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.03,
+     "sustainability_and_environmental_practices": 0.03,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.06,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.09
+    }
+   },
+   "score": 0.9666666666666667,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.9
+   },
+   "latency_s": 0.077,
+   "tokens_in": 1537,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 66,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "neutral",
+    "categories": [
+     "specialized_cleaning_services",
+     "general_inquiries",
+     "sustainability_and_environmental_practices"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.97,
+     "medium": 0.02,
+     "high": 0.01
+    },
+    "sentiment": {
+     "positive": 0.01,
+     "neutral": 0.98,
+     "negative": 0.01
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.02,
+     "quality_and_safety_concerns": 0.04,
+     "specialized_cleaning_services": 0.99,
+     "general_inquiries": 0.94,
+     "sustainability_and_environmental_practices": 0.99,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.05,
+     "facility_management_issues": 0.42
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.077,
+   "tokens_in": 1576,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 10,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "positive",
+    "categories": [
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.01,
+     "medium": 0.93,
+     "high": 0.06
+    },
+    "sentiment": {
+     "positive": 0.61,
+     "neutral": 0.37,
+     "negative": 0.02
+    },
+    "categories": {
+     "emergency_repair_services": 0.02,
+     "routine_maintenance_requests": 0.03,
+     "quality_and_safety_concerns": 0.04,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.06,
+     "sustainability_and_environmental_practices": 0.01,
+     "training_and_support_requests": 0.13,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.25,
+     "facility_management_issues": 0.92
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.083,
+   "tokens_in": 1629,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 107,
+   "pred": {
+    "urgency": "low",
+    "sentiment": "positive",
+    "categories": [
+     "general_inquiries",
+     "training_and_support_requests",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 1.0,
+     "medium": 0.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.97,
+     "neutral": 0.03,
+     "negative": 0.0
+    },
+    "categories": {
+     "emergency_repair_services": 0.01,
+     "routine_maintenance_requests": 0.04,
+     "quality_and_safety_concerns": 0.01,
+     "specialized_cleaning_services": 0.25,
+     "general_inquiries": 0.8,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.98,
+     "cleaning_services_scheduling": 0.03,
+     "customer_feedback_and_complaints": 0.06,
+     "facility_management_issues": 0.62
+    }
+   },
+   "score": 0.9333333333333332,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 0.8
+   },
+   "latency_s": 0.082,
+   "tokens_in": 1573,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 194,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "negative",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints",
+     "facility_management_issues"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 0.98,
+     "high": 0.02
+    },
+    "sentiment": {
+     "positive": 0.0,
+     "neutral": 0.02,
+     "negative": 0.98
+    },
+    "categories": {
+     "emergency_repair_services": 0.1,
+     "routine_maintenance_requests": 0.89,
+     "quality_and_safety_concerns": 0.81,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.15,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.02,
+     "cleaning_services_scheduling": 0.02,
+     "customer_feedback_and_complaints": 0.86,
+     "facility_management_issues": 0.84
+    }
+   },
+   "score": 0.6666666666666666,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 0.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.085,
+   "tokens_in": 1645,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  },
+  {
+   "id": 98,
+   "pred": {
+    "urgency": "medium",
+    "sentiment": "neutral",
+    "categories": [
+     "routine_maintenance_requests",
+     "quality_and_safety_concerns",
+     "customer_feedback_and_complaints"
+    ]
+   },
+   "probs": {
+    "urgency": {
+     "low": 0.0,
+     "medium": 1.0,
+     "high": 0.0
+    },
+    "sentiment": {
+     "positive": 0.03,
+     "neutral": 0.59,
+     "negative": 0.38
+    },
+    "categories": {
+     "emergency_repair_services": 0.05,
+     "routine_maintenance_requests": 0.79,
+     "quality_and_safety_concerns": 0.78,
+     "specialized_cleaning_services": 0.02,
+     "general_inquiries": 0.07,
+     "sustainability_and_environmental_practices": 0.02,
+     "training_and_support_requests": 0.04,
+     "cleaning_services_scheduling": 0.04,
+     "customer_feedback_and_complaints": 0.82,
+     "facility_management_issues": 0.12
+    }
+   },
+   "score": 1.0,
+   "parts": {
+    "urgency": 1.0,
+    "sentiment": 1.0,
+    "categories": 1.0
+   },
+   "latency_s": 0.078,
+   "tokens_in": 1530,
+   "tokens_out": 293,
+   "model": "jev-1.14.0"
+  }
+ ]
+}

@@ -13,7 +13,10 @@ Then it applies them, unchanged, to Jev's saved answers for the 68 test
 emails. Needs results/jev_{train,val}.json and results/jev.json.
 
     uv run python tune_jev.py
+    uv run python tune_jev.py --v2   # the same, over the v2 questions' answers
 """
+
+import argparse
 
 import itertools
 import json
@@ -53,12 +56,13 @@ def learn_weights(items, jev, field):
     return best
 
 
-def main():
+def main(v2=False):
+    stem = "jev_v2" if v2 else "jev"
     train, val, test = load_splits()
     learn = train + val
-    jev_learn = rows("jev_train.json") | rows("jev_val.json")
+    jev_learn = rows(f"{stem}_train.json") | rows(f"{stem}_val.json")
     learn = [i for i in learn if i["id"] in jev_learn]
-    jev_test_full = json.loads((RESULTS / "jev.json").read_text())
+    jev_test_full = json.loads((RESULTS / f"{stem}.json").read_text())
 
     thresholds = {c: learn_threshold(learn, jev_learn, c) for c in CATEGORIES}
     weights = {f: learn_weights(learn, jev_learn, f) for f in ("urgency", "sentiment")}
@@ -80,16 +84,18 @@ def main():
 
     base = jev_test_full["summary"]
     ok = [r for r in out if "error" not in r]
-    learn_cost = sum(json.loads((RESULTS / f"jev_{s}.json").read_text())["summary"]["cost_usd"] for s in ("train", "val"))
+    learn_cost = sum(json.loads((RESULTS / f"{stem}_{s}.json").read_text())["summary"]["cost_usd"] for s in ("train", "val"))
     summary = base | {
-        "lane": "jev_tuned",
+        "lane": f"{stem}_tuned",
         "score": sum(r["score"] for r in out) / len(out),
         "parts": {k: sum(r["parts"][k] for r in ok) / len(out) for k in ("urgency", "sentiment", "categories")},
         "optimization": {"cost_usd": learn_cost, "jev_calls": len(jev_learn), "what": "thresholds and label weights in code"},
     }
     print({k: summary[k] for k in ("score", "parts")})
-    write_json("jev_tuned.json", {"summary": summary, "thresholds": thresholds, "weights": weights, "rows": out})
+    write_json(f"{stem}_tuned.json", {"summary": summary, "thresholds": thresholds, "weights": weights, "rows": out})
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--v2", action="store_true")
+    main(ap.parse_args().v2)

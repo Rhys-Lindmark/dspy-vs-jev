@@ -15,6 +15,8 @@ the same metric.
 | DSPy + GEPA | The same program after GEPA (`auto="light"`) learns from 66 train + 66 val emails | `run_dspy.py gepa` |
 | Jev | 12 questions in one request (2 Choices, 10 Nouls), written once, never tuned | `run_jev.py` |
 | Jev + learned thresholds | The same Jev answers; code learns a threshold per category and a weight per label from the same 132 emails | `run_jev.py --split train/val`, then `tune_jev.py` |
+| Jev, 7 questions rewritten | Questions wrong on 8+ train emails rewritten after reading the 66 train emails (`QUESTIONS_V2`); val checked once, then test | `run_jev.py --v2` (all three splits) |
+| Jev, rewritten + learned thresholds | The rewritten questions plus thresholds learned from train/val | `tune_jev.py --v2` |
 
 ## Run it
 

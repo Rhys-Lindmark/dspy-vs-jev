@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from common import CATEGORIES, HERE, RESULTS, load_splits
-from questions import QUESTIONS
+from questions import QUESTIONS, QUESTIONS_V2
 
 SITE_OUT = HERE.parent.parent / "rhyslindmark-website" / "public" / "dspy" / "data.json"
 
@@ -21,7 +21,14 @@ LANES = [
     ("dspy_gepa", "dspy_gepa.json", "DSPy + GEPA", "The same program after GEPA rewrote its 3 prompts using the 132 train/val emails"),
     ("jev", "jev.json", "Jev", "12 typed questions in 1 request, written once, no optimization"),
     ("jev_tuned", "jev_tuned.json", "Jev + learned thresholds", "The same Jev answers; code learned a threshold per category and a weight per label from the 132 train/val emails"),
+    ("jev_v2", "jev_v2.json", "Jev, 7 questions rewritten", "7 of the 12 questions rewritten after reading the 66 train emails; plain cut-offs"),
+    ("jev_v2_tuned", "jev_v2_tuned.json", "Jev, rewritten + learned thresholds", "The rewritten questions, plus thresholds and label weights learned from the 132 train/val emails"),
 ]
+
+
+def rewrite_cost():
+    """What it cost to check the v2 wording on train, and once on val."""
+    return sum(json.loads((RESULTS / f"jev_v2_{s}.json").read_text())["summary"]["cost_usd"] for s in ("train", "val"))
 
 
 def main(out_path):
@@ -53,7 +60,7 @@ def main(out_path):
             "tokens_in_per_email": s["tokens_in"] / s["n"],
             "tokens_out_per_email": s["tokens_out"] / s["n"],
             "cost_per_1k_usd": s["cost_usd"] / s["n"] * 1000,
-            "optimization": s.get("optimization"),
+            "optimization": s.get("optimization") or ({"cost_usd": rewrite_cost(), "jev_calls": 132, "what": "rewrite"} if key == "jev_v2" else None),
             "per_category": per_cat,
             "prompts": data.get("prompts"),
         })
@@ -73,6 +80,8 @@ def main(out_path):
         emails.append(e)
 
     tuned = json.loads((RESULTS / "jev_tuned.json").read_text()) if (RESULTS / "jev_tuned.json").exists() else {}
+    tuned_v2 = json.loads((RESULTS / "jev_v2_tuned.json").read_text()) if (RESULTS / "jev_v2_tuned.json").exists() else {}
+    rewritten = {k: {"v1": QUESTIONS[k], "v2": v} for k, v in QUESTIONS_V2.items() if v != QUESTIONS[k]}
     page = {
         "generated": date.today().isoformat(),
         "categories": CATEGORIES,
@@ -80,6 +89,9 @@ def main(out_path):
         "jev_questions": QUESTIONS,
         "jev_thresholds": tuned.get("thresholds"),
         "jev_weights": tuned.get("weights"),
+        "jev_v2_rewritten": rewritten,
+        "jev_v2_thresholds": tuned_v2.get("thresholds"),
+        "jev_v2_weights": tuned_v2.get("weights"),
         "emails": emails,
         "signature_demo": json.loads((RESULTS / "signature_demo.json").read_text()) if (RESULTS / "signature_demo.json").exists() else None,
     }
