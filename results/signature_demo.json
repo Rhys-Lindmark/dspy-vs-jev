@@ -1,0 +1,48 @@
+{
+ "source": "class FacilitySupportAnalyzerUrgency(dspy.Signature):\n    \"\"\"\n    Read the provided message and determine the urgency.\n    \"\"\"\n    message: str = dspy.InputField()\n    urgency: Literal[\"low\", \"medium\", \"high\"] = dspy.OutputField()\n",
+ "fields": {
+  "instructions": "Read the provided message and determine the urgency.",
+  "inputs": {
+   "message": "<class 'str'>"
+  },
+  "outputs": {
+   "urgency": "typing.Literal['low', 'medium', 'high']"
+  },
+  "cot_outputs": [
+   "reasoning",
+   "urgency"
+  ]
+ },
+ "email_id": 16,
+ "gold_urgency": "low",
+ "messages": [
+  {
+   "role": "system",
+   "content": "Your input fields are:\n1. `message` (str):\nYour output fields are:\n1. `plan` (str): A short plan for solving the task.\n2. `urgency` (Literal['low', 'medium', 'high']):\nOutput format (replace placeholders):\n<plan>\n{plan}\n</plan>\n\n<urgency>\n{urgency}        # note: the value you produce must exactly match (no extra characters) one of: low; medium; high\n</urgency>\nIn adhering to this structure, your objective is: \n        Read the provided message and determine the urgency."
+  },
+  {
+   "role": "user",
+   "content": "<message>\nSubject: Scheduling Cleaning Services\n\nHey ProCare Team,\n\nHope you\u2019re all doing well! I\u2019m a big fan of your services and have been relying on you guys to keep my place spotless for a while now. You\u2019ve always done a fantastic job, and I really appreciate it.\n\nI wanted to touch base about scheduling my next round of cleaning services. I\u2019m looking to set up a regular cleaning schedule, maybe something like a bi-weekly or monthly plan. My place isn\u2019t too big, so I think that should work out just fine.\n\nI haven\u2019t taken any steps yet to set this up, so I thought I\u2019d reach out to you directly. Could you help me get this sorted? I\u2019m pretty flexible with dates and times, so whatever works best for your team should be good for me.\n\nThanks a bunch for your help! Looking forward to hearing from you soon.\n\nBest,\n[Sender]\n</message>\n\nOutput format (replace placeholders):\n<plan>\n{plan}\n</plan>\n\n<urgency>\n{urgency}        # note: the value you produce must exactly match (no extra characters) one of: low; medium; high\n</urgency>\n\nUse this format for text outputs. Put field tags on separate lines. Write string values literally, without XML or JSON escaping."
+  }
+ ],
+ "raw_reply": "<plan>\nReply to the customer, confirm interest in setting up a recurring cleaning plan, offer bi-weekly and monthly options, and ask for preferred start date and any scheduling constraints.\n</plan>\n\n<urgency>\nlow\n</urgency>",
+ "prediction": {
+  "reasoning": "Reply to the customer, confirm interest in setting up a recurring cleaning plan, offer bi-weekly and monthly options, and ask for preferred start date and any scheduling constraints.",
+  "urgency": "low"
+ },
+ "usage": {
+  "prompt_tokens": 425,
+  "completion_tokens": 119,
+  "total_tokens": 544,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_creation_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 69,
+   "audio_tokens": 0
+  }
+ },
+ "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+}

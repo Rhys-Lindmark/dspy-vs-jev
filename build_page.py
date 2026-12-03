@@ -81,6 +81,7 @@ def main(out_path):
         "jev_thresholds": tuned.get("thresholds"),
         "jev_weights": tuned.get("weights"),
         "emails": emails,
+        "signature_demo": json.loads((RESULTS / "signature_demo.json").read_text()) if (RESULTS / "signature_demo.json").exists() else None,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(page, separators=(",", ":")))
