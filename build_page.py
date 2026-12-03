@@ -31,6 +31,38 @@ def rewrite_cost():
     return sum(json.loads((RESULTS / f"jev_v2_{s}.json").read_text())["summary"]["cost_usd"] for s in ("train", "val"))
 
 
+def threshold_demo():
+    """Every email's Jev probability per category, with its label, for the threshold explorer.
+
+    learn = the 132 train/val emails thresholds are fitted on; test = the 68 held out.
+    """
+    train, val, test = load_splits()
+    out = {}
+    for version, stem in (("v1", "jev"), ("v2", "jev_v2")):
+        files = {s: RESULTS / f"{stem}_{s}.json" for s in ("train", "val")} | {"test": RESULTS / f"{stem}.json"}
+        if not all(f.exists() for f in files.values()):
+            continue
+        rows = {}
+        for f in files.values():
+            rows |= {r["id"]: r for r in json.loads(f.read_text())["rows"] if "error" not in r}
+
+        def pack(items):
+            return [
+                {"p": [round(rows[t["id"]]["probs"]["categories"][c], 3) for c in CATEGORIES],
+                 "g": [int(t["gold"]["categories"][c]) for c in CATEGORIES],
+                 "s": (t["message"].split("\n", 1)[0].removeprefix("Subject:").strip())[:90]}
+                for t in items if t["id"] in rows
+            ]
+
+        tuned = RESULTS / f"{stem}_tuned.json"
+        out[version] = {
+            "learn": pack(train + val),
+            "test": pack(test),
+            "learned": json.loads(tuned.read_text())["thresholds"] if tuned.exists() else None,
+        }
+    return out
+
+
 def main(out_path):
     _, _, test = load_splits()
     lanes, preds = [], {}
@@ -82,6 +114,7 @@ def main(out_path):
     tuned = json.loads((RESULTS / "jev_tuned.json").read_text()) if (RESULTS / "jev_tuned.json").exists() else {}
     tuned_v2 = json.loads((RESULTS / "jev_v2_tuned.json").read_text()) if (RESULTS / "jev_v2_tuned.json").exists() else {}
     rewritten = {k: {"v1": QUESTIONS[k], "v2": v} for k, v in QUESTIONS_V2.items() if v != QUESTIONS[k]}
+    thresholds = threshold_demo()
     page = {
         "generated": date.today().isoformat(),
         "categories": CATEGORIES,
@@ -92,6 +125,7 @@ def main(out_path):
         "jev_v2_rewritten": rewritten,
         "jev_v2_thresholds": tuned_v2.get("thresholds"),
         "jev_v2_weights": tuned_v2.get("weights"),
+        "threshold_demo": thresholds,
         "emails": emails,
         "signature_demo": json.loads((RESULTS / "signature_demo.json").read_text()) if (RESULTS / "signature_demo.json").exists() else None,
     }
