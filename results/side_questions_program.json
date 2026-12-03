@@ -1,0 +1,438 @@
+{
+  "questions": [
+    {
+      "name": "problem_reported",
+      "instructions": "Does the message report something that is wrong, such as a broken or faulty system, unsafe conditions, or work that fell short of what the sender expected?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Something is actually going wrong now: equipment is malfunctioning, a completed job was poor, or conditions do not meet what was promised.",
+        "false": "The message only asks for future work, a routine check-up or information, or raises a worry about what could happen someday with nothing wrong yet."
+      }
+    },
+    {
+      "name": "urgency_wording",
+      "instructions": "Does the sender use words such as \"urgent\", \"immediately\", \"right away\", \"emergency\" or \"as soon as possible\" about the action they need?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The message states that speed matters, in its subject line or in the request itself.",
+        "false": "The only timing language is \"at your earliest convenience\", a request for a prompt response, \"no rush\", or a general request to schedule."
+      }
+    },
+    {
+      "name": "wants_work_done_on_site",
+      "instructions": "Does the message ask ProCare to send a technician, cleaner or crew to the sender's property to do work?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The sender wants a visit or job carried out, such as a repair, an inspection, a maintenance check or a cleaning.",
+        "false": "The sender wants information, training, a price or only to comment; no visit or job is requested."
+      }
+    },
+    {
+      "name": "information_request",
+      "instructions": "Is the sender asking for information about ProCare's services, prices or policies?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The sender wants to learn what ProCare offers, how a service works, or what it costs.",
+        "false": "The message asks for a specific job, repair, visit or scheduling change, or only comments on past work, with questions about the service incidental."
+      }
+    },
+    {
+      "name": "thanks_or_praise_for_past_service",
+      "instructions": "Does the message thank or compliment ProCare for service it has already provided?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Includes courteous thanks or praise for past service, even as a brief opening or closing line.",
+        "false": "No thanks or praise for past service appears."
+      }
+    },
+    {
+      "name": "safety_hazard_mentioned",
+      "instructions": "Does the message mention a safety hazard, a health risk or damage to property?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Names a danger such as mold, blocked exits, hazardous materials, injury risk or water damage.",
+        "false": "No danger, illness risk or damage is mentioned; concerns are about comfort, appearance or efficiency."
+      }
+    },
+    {
+      "name": "building_system_mentioned",
+      "instructions": "Does the message mention a building system such as heating, cooling, ventilation, plumbing or electrical wiring?",
+      "kind": "noul",
+      "criteria": {
+        "true": "HVAC, air conditioning, heating, pipes, faucets, wiring or similar equipment is named.",
+        "false": "Only cleaning, staffing, scheduling, training or general services are discussed."
+      }
+    },
+    {
+      "name": "cleaning_products_mentioned",
+      "instructions": "Does the message mention the cleaning products, chemicals or equipment ProCare uses?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Refers to cleaners, chemicals, residues, supplies or the equipment used to clean.",
+        "false": "Cleaning may be discussed, but not the products, chemicals or equipment used."
+      }
+    },
+    {
+      "name": "environmental_topic",
+      "instructions": "Does the message mention environmental friendliness, eco-friendly products, recycling, waste or energy efficiency?",
+      "kind": "noul",
+      "criteria": {
+        "true": "Sustainability, green products, environmental impact, energy saving or waste handling comes up.",
+        "false": "The environment and energy practices are not discussed."
+      }
+    },
+    {
+      "name": "service_timing",
+      "instructions": "Does the message ask to arrange, change or cancel when a service will take place?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The sender wants to book, reschedule or cancel a visit or cleaning appointment.",
+        "false": "The timing of a service is not the point of the message."
+      }
+    },
+    {
+      "name": "facility_operations",
+      "instructions": "Does the message discuss how the building or property is run, such as use of shared space, security, or oversight of daily operations?",
+      "kind": "noul",
+      "criteria": {
+        "true": "The sender raises space utilization, common areas, security, coordination of operations or overall management of the facility.",
+        "false": "The message is only about a repair, cleaning, training, billing or a general question about services."
+      }
+    }
+  ],
+  "combiners": {
+    "urgency": {
+      "kind": "choice",
+      "coef": [
+        [
+          0.9603108239256899,
+          -0.3838818548183428,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.549219525207063,
+          0.0,
+          0.6460891894894305
+        ]
+      ],
+      "intercept": [
+        -1.089469009016434,
+        0.06972946540749547,
+        1.0197395436089118
+      ],
+      "n_original": 3,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "sentiment": {
+      "kind": "choice",
+      "coef": [
+        [
+          1.0765620566298977,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.5785575102184463,
+          -0.46414883236900767
+        ],
+        [
+          -0.391244624911043,
+          -0.014287432380729149,
+          0.0
+        ]
+      ],
+      "intercept": [
+        2.962701138852593,
+        1.118807411708028,
+        -4.0815085505605575
+      ],
+      "n_original": 3,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "emergency_repair_services": null,
+    "routine_maintenance_requests": {
+      "kind": "noul",
+      "coef": [
+        1.5160830069752536,
+        0.0,
+        0.0,
+        0.0,
+        -1.0603023105143545,
+        -0.5652751463907375,
+        -1.4774158174341299,
+        5.723803417015004,
+        0.0,
+        0.0,
+        -0.8725905923137107,
+        -8.373464197260441
+      ],
+      "intercept": [
+        -4.293792510245282
+      ],
+      "n_original": 1,
+      "n_side": 11,
+      "n_levels": 0,
+      "knots": []
+    },
+    "quality_and_safety_concerns": {
+      "kind": "noul",
+      "coef": [
+        1.7505638605909326,
+        -0.8028179648489268,
+        -0.49504416742039853,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.104100210702772,
+        0.0,
+        0.0,
+        -2.782054322301167
+      ],
+      "intercept": [
+        -2.2221003605821807
+      ],
+      "n_original": 1,
+      "n_side": 11,
+      "n_levels": 0,
+      "knots": []
+    },
+    "specialized_cleaning_services": {
+      "kind": "noul",
+      "coef": [
+        3.1695152767175494,
+        0.0,
+        0.0,
+        0.0,
+        5.4637151172047655,
+        0.0,
+        0.0,
+        0.0,
+        8.770925842446681,
+        2.211933920440359,
+        0.0,
+        0.0
+      ],
+      "intercept": [
+        0.0
+      ],
+      "n_original": 1,
+      "n_side": 11,
+      "n_levels": 0,
+      "knots": []
+    },
+    "general_inquiries": {
+      "kind": "noul",
+      "coef": [
+        0.980669582914409
+      ],
+      "intercept": [
+        -1.5853635340819543
+      ],
+      "n_original": 1,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "sustainability_and_environmental_practices": {
+      "kind": "noul",
+      "coef": [
+        0.8661857606521398
+      ],
+      "intercept": [
+        -0.9349464171456895
+      ],
+      "n_original": 1,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "training_and_support_requests": null,
+    "cleaning_services_scheduling": {
+      "kind": "noul",
+      "coef": [
+        0.7962243243250133
+      ],
+      "intercept": [
+        -1.3805118488339925
+      ],
+      "n_original": 1,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "customer_feedback_and_complaints": {
+      "kind": "noul",
+      "coef": [
+        1.0581689776152552
+      ],
+      "intercept": [
+        -3.654551079952424
+      ],
+      "n_original": 1,
+      "n_side": 0,
+      "n_levels": 0,
+      "knots": []
+    },
+    "facility_management_issues": {
+      "kind": "noul",
+      "coef": [
+        0.5886884152945914,
+        0.0,
+        0.0,
+        -3.4025851984641506,
+        0.0,
+        -2.686393343780909,
+        -0.7289690817394469,
+        -0.7309638513108089,
+        0.0,
+        0.9240731112913185,
+        0.0,
+        4.723692256984821
+      ],
+      "intercept": [
+        -0.6342941243584396
+      ],
+      "n_original": 1,
+      "n_side": 11,
+      "n_levels": 0,
+      "knots": []
+    }
+  },
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Read a support email sent to ProCare, a facilities company, and answer each question about it.",
+      "fields": [
+        {
+          "prefix": "Message:",
+          "description": "The email, with its subject line."
+        },
+        {
+          "prefix": "Urgency:",
+          "description": "How urgent is the request in `message`?"
+        },
+        {
+          "prefix": "Sentiment:",
+          "description": "What is the overall sentiment of the sender of `message`?"
+        },
+        {
+          "prefix": "Emergency Repair Services:",
+          "description": "Does `message` ask for an emergency repair?"
+        },
+        {
+          "prefix": "Routine Maintenance Requests:",
+          "description": "Does `message` ask for routine or scheduled maintenance?"
+        },
+        {
+          "prefix": "Quality And Safety Concerns:",
+          "description": "Does `message` raise a concern about the quality of work or about safety?"
+        },
+        {
+          "prefix": "Specialized Cleaning Services:",
+          "description": "Does `message` ask about specialized cleaning, such as deep cleaning, carpets, upholstery, windows or cleaning after an event?"
+        },
+        {
+          "prefix": "General Inquiries:",
+          "description": "Is `message` a general question about the company's services, policies or prices?"
+        },
+        {
+          "prefix": "Sustainability And Environmental Practices:",
+          "description": "Does `message` discuss sustainability or environmental practices?"
+        },
+        {
+          "prefix": "Training And Support Requests:",
+          "description": "Does `message` ask for training or support for the sender's own staff or team?"
+        },
+        {
+          "prefix": "Cleaning Services Scheduling:",
+          "description": "Does `message` ask to book, reschedule or cancel a cleaning service?"
+        },
+        {
+          "prefix": "Customer Feedback And Complaints:",
+          "description": "Does `message` give feedback or a complaint about service the sender already received?"
+        },
+        {
+          "prefix": "Facility Management Issues:",
+          "description": "Does `message` raise an issue with how the facility is run, such as space use, security, access or building systems?"
+        },
+        {
+          "prefix": "Problem Reported:",
+          "description": "Does the message report something that is wrong, such as a broken or faulty system, unsafe conditions, or work that fell short of what the sender expected?"
+        },
+        {
+          "prefix": "Urgency Wording:",
+          "description": "Does the sender use words such as \"urgent\", \"immediately\", \"right away\", \"emergency\" or \"as soon as possible\" about the action they need?"
+        },
+        {
+          "prefix": "Wants Work Done On Site:",
+          "description": "Does the message ask ProCare to send a technician, cleaner or crew to the sender's property to do work?"
+        },
+        {
+          "prefix": "Information Request:",
+          "description": "Is the sender asking for information about ProCare's services, prices or policies?"
+        },
+        {
+          "prefix": "Thanks Or Praise For Past Service:",
+          "description": "Does the message thank or compliment ProCare for service it has already provided?"
+        },
+        {
+          "prefix": "Safety Hazard Mentioned:",
+          "description": "Does the message mention a safety hazard, a health risk or damage to property?"
+        },
+        {
+          "prefix": "Building System Mentioned:",
+          "description": "Does the message mention a building system such as heating, cooling, ventilation, plumbing or electrical wiring?"
+        },
+        {
+          "prefix": "Cleaning Products Mentioned:",
+          "description": "Does the message mention the cleaning products, chemicals or equipment ProCare uses?"
+        },
+        {
+          "prefix": "Environmental Topic:",
+          "description": "Does the message mention environmental friendliness, eco-friendly products, recycling, waste or energy efficiency?"
+        },
+        {
+          "prefix": "Service Timing:",
+          "description": "Does the message ask to arrange, change or cancel when a service will take place?"
+        },
+        {
+          "prefix": "Facility Operations:",
+          "description": "Does the message discuss how the building or property is run, such as use of shared space, security, or oversight of daily operations?"
+        }
+      ]
+    },
+    "lm": {
+      "_dspy_lm_class": "dspy.clients.lm.LM",
+      "model": "typesafe:jev-1.14.0",
+      "model_type": "auto",
+      "cache": true,
+      "num_retries": 3,
+      "temperature": null,
+      "max_tokens": null,
+      "finetuning_model": null,
+      "launch_kwargs": {},
+      "train_kwargs": {}
+    }
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

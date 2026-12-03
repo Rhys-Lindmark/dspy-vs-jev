@@ -3,3 +3,4 @@ __pycache__/
 .env
 results/gepa_logs/
 results/gepa_run.log
+results/side_questions_run.log

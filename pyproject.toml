@@ -7,4 +7,5 @@ dependencies = [
     "dspy>=3.5",
     "typesafe-sdk",
     "python-dotenv",
+    "dspy-side-questions>=0.1.0",
 ]

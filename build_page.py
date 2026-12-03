@@ -1,7 +1,7 @@
 """Pack results/*.json into the data file for ai.rhyslindmark.com/dspy.
 
-    uv run python build_page.py --out data.json
-    uv run python build_page.py   # default: the website's public/dspy/data.json, next to this repo
+    uv run python build_page.py --site out/   # writes out/intro/data.json and out/side-questions/data.json
+    uv run python build_page.py                # default: the website's public/dspy/, next to this repo
 
 Lanes whose results file doesn't exist yet are left out.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 from common import CATEGORIES, HERE, RESULTS, load_splits
 from questions import QUESTIONS, QUESTIONS_V2
 
-SITE_OUT = HERE.parent.parent / "rhyslindmark-website" / "public" / "dspy" / "data.json"
+SITE = HERE.parent.parent / "rhyslindmark-website" / "public" / "dspy"
 
 LANES = [
     ("dspy_baseline", "dspy_baseline.json", "DSPy", "kmad's program: 3 ChainOfThought modules, no optimization"),
@@ -29,6 +29,34 @@ LANES = [
 def rewrite_cost():
     """What it cost to check the v2 wording on train, and once on val."""
     return sum(json.loads((RESULTS / f"jev_v2_{s}.json").read_text())["summary"]["cost_usd"] for s in ("train", "val"))
+
+
+def lane_summary(key, name, about, data, test):
+    """One lane's row for the results tables: score, parts, per category, speed and cost."""
+    s = data["summary"]
+    rows = {r["id"]: r for r in data["rows"]}
+    per_cat = {
+        c: sum((c in (rows[t["id"]].get("pred") or {}).get("categories", [])) == t["gold"]["categories"][c] for t in test) / len(test)
+        for c in CATEGORIES
+    }
+    return {
+        "key": key,
+        "name": name,
+        "about": about,
+        "model": s["model"].removeprefix("openrouter/"),
+        "n": s["n"],
+        "errors": s["errors"],
+        "score": s["score"],
+        "parts": s["parts"],
+        "calls_per_email": s["calls_per_email"],
+        "median_latency_s": s["median_latency_s"],
+        "tokens_in_per_email": s["tokens_in"] / s["n"],
+        "tokens_out_per_email": s["tokens_out"] / s["n"],
+        "cost_per_1k_usd": s["cost_usd"] / s["n"] * 1000,
+        "optimization": s.get("optimization") or ({"cost_usd": rewrite_cost(), "jev_calls": 132, "what": "rewrite"} if key == "jev_v2" else None),
+        "per_category": per_cat,
+        "prompts": data.get("prompts"),
+    }
 
 
 def threshold_demo():
@@ -71,31 +99,8 @@ def main(out_path):
         if not path.exists():
             continue
         data = json.loads(path.read_text())
-        s = data["summary"]
-        rows = {r["id"]: r for r in data["rows"]}
-        preds[key] = rows
-        per_cat = {
-            c: sum((c in (rows[t["id"]].get("pred") or {}).get("categories", [])) == t["gold"]["categories"][c] for t in test) / len(test)
-            for c in CATEGORIES
-        }
-        lanes.append({
-            "key": key,
-            "name": name,
-            "about": about,
-            "model": s["model"].removeprefix("openrouter/"),
-            "n": s["n"],
-            "errors": s["errors"],
-            "score": s["score"],
-            "parts": s["parts"],
-            "calls_per_email": s["calls_per_email"],
-            "median_latency_s": s["median_latency_s"],
-            "tokens_in_per_email": s["tokens_in"] / s["n"],
-            "tokens_out_per_email": s["tokens_out"] / s["n"],
-            "cost_per_1k_usd": s["cost_usd"] / s["n"] * 1000,
-            "optimization": s.get("optimization") or ({"cost_usd": rewrite_cost(), "jev_calls": 132, "what": "rewrite"} if key == "jev_v2" else None),
-            "per_category": per_cat,
-            "prompts": data.get("prompts"),
-        })
+        preds[key] = {r["id"]: r for r in data["rows"]}
+        lanes.append(lane_summary(key, name, about, data, test))
 
     emails = []
     for t in test:
@@ -134,7 +139,66 @@ def main(out_path):
     print(f"wrote {out_path} ({out_path.stat().st_size // 1024} KB, lanes: {[l['key'] for l in lanes]})")
 
 
+SQ_COMPARE = ["dspy_gepa", "jev", "jev_tuned", "jev_v2_tuned"]
+
+
+def flat(pred):
+    """{field: answer} for urgency, sentiment and each category (True/False)."""
+    return {"urgency": pred["urgency"], "sentiment": pred["sentiment"], **{c: c in pred["categories"] for c in CATEGORIES}}
+
+
+def side_questions_page(out_path):
+    """The data for /dspy/side-questions: SideQuestions next to the earlier lanes, and what it learned."""
+    path = RESULTS / "side_questions.json"
+    if not path.exists():
+        print("no results/side_questions.json yet: skipped the side-questions page")
+        return
+    _, _, test = load_splits()
+    sq = json.loads(path.read_text())
+    lanes = []
+    for key, file, name, about in LANES:
+        if key in SQ_COMPARE and (RESULTS / file).exists():
+            lanes.append(lane_summary(key, name, about, json.loads((RESULTS / file).read_text()), test))
+    lanes.append(lane_summary("sq_student", "Jev through DSPy",
+                              "The 12 original questions as one dspy.Predict with typed outputs, sent to Jev by DSPy. No optimization",
+                              sq["student"], test))
+    lanes.append(lane_summary("sq_program", "Jev through DSPy + side questions",
+                              "The same Predict after SideQuestions, using the 132 train/val emails",
+                              sq["program"], test))
+
+    gold = {t["id"]: t for t in test}
+    before = {r["id"]: r for r in sq["student"]["rows"]}
+    changes = []
+    for r in sq["program"]["rows"]:
+        b, t = before[r["id"]], gold[r["id"]]
+        if "pred" not in r or "pred" not in b:
+            continue
+        g = flat({"urgency": t["gold"]["urgency"], "sentiment": t["gold"]["sentiment"],
+                  "categories": [c for c in CATEGORIES if t["gold"]["categories"][c]]})
+        old, new = flat(b["pred"]), flat(r["pred"])
+        diffs = [{"field": f, "before": old[f], "after": new[f], "gold": g[f]} for f in g if old[f] != new[f]]
+        if diffs:
+            changes.append({"id": r["id"], "message": t["message"], "diffs": diffs})
+
+    page = {
+        "generated": date.today().isoformat(),
+        "categories": CATEGORIES,
+        "gold_counts": {c: sum(t["gold"]["categories"][c] for t in test) for c in CATEGORIES},
+        "lanes": lanes,
+        "questions": QUESTIONS,
+        "instructions": sq["instructions"],
+        "report": sq["report"],
+        "optimization": sq["program"]["summary"]["optimization"],
+        "changes": changes,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(page, separators=(",", ":")))
+    print(f"wrote {out_path} ({out_path.stat().st_size // 1024} KB, {len(changes)} emails changed)")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=SITE_OUT)
-    main(ap.parse_args().out)
+    ap.add_argument("--site", type=Path, default=SITE)
+    site = ap.parse_args().site
+    main(site / "intro" / "data.json")
+    side_questions_page(site / "side-questions" / "data.json")
