@@ -25,7 +25,7 @@ uv run python run_jev.py                  # ~1 s, ~$0.004
 uv run python run_jev.py --split train && uv run python run_jev.py --split val
 uv run python tune_jev.py                 # no API calls
 uv run python run_dspy.py baseline        # ~1 min, ~$0.02
-uv run python run_dspy.py gepa            # ~35 min; cost lands in results/dspy_gepa.json
+uv run python run_dspy.py gepa            # ~25 min, ~$0.23 on DeepSeek V4.1 Flash
 uv run python build_page.py --out data.json
 ```
 

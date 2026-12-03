@@ -1,0 +1,78 @@
+{
+  "urgency_module.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Read the provided message and determine the urgency.",
+      "fields": [
+        {
+          "prefix": "Message:",
+          "description": "${message}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Urgency:",
+          "description": "${urgency}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "sentiment_module.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Classify the sentiment of a ProCare Facility Solutions customer-support/business email. The input will include a Subject line and message body. Use both, plus tone, word choice, and dominant purpose. Return a JSON object with exactly two fields: reasoning (brief) and sentiment (exactly one of positive, neutral, or negative).\n\nLabels:\n- positive: Use when sustained explicit praise, loyalty, gratitude, enthusiasm, approval, or confidence in ProCare is central to the message. A message may still raise a problem or request help and be positive if it repeatedly emphasizes exceptional prior service, long-term loyalty, high value of ProCare's expertise, and confidence that ProCare will resolve the issue; the complaint is framed as an exception and the positive relationship dominates. Do not require the email to be problem-free.\n- neutral: Use for routine/transactional or information-seeking messages: inquiries, scheduling, requests for training/support/service/maintenance/technician dispatch, and general feedback. Also use neutral for service or repair requests that describe an urgent operational issue, inconvenience, or delayed response and ask for action when the main purpose is requesting service and the tone remains professional. Politeness, urgency words such as immediate, pressing, or urgent, inconvenience, or limited prior satisfaction do not by themselves make a message negative.\n- negative: Use only when the dominant tone is clear complaint, criticism, frustration, anger, or strong dissatisfaction, such as repeated accusations of poor service, demands for compensation, hostile language, or an unambiguous grievance rather than a service request.\n\nKey distinctions:\n- Do not label a message negative merely because it reports a problem, asks for urgent assistance, or mentions a delay. If the overall intent is to request repair/support and the language remains professional, choose neutral unless strong complaint/criticism dominates.\n- Do not label a message positive solely because it contains courtesy, a polite greeting, one compliment, or general interest while making a request. Positive requires sustained, explicit positive sentiment or a loyalty/confidence frame that clearly outweighs the request/problem.\n- An HVAC emergency requesting technician dispatch after a delayed response should be neutral, not negative, when it is primarily a service request with professional tone and constructive feedback.\n- An email that raises an urgent facility issue but includes strong loyalty, explicit praise of exceptional service, and confidence in ProCare's expertise can be positive if those positive elements are sustained and central.\n\nOutput the JSON object only, with no markdown or extra text.",
+      "fields": [
+        {
+          "prefix": "Message:",
+          "description": "${message}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Sentiment:",
+          "description": "${sentiment}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "categories_module.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Read the customer message and perform multi-label categorization. Return a JSON object with keys `reasoning` (brief explanation of your classification) and `categories` (an array of applicable snake_case labels, no duplicates). Use exactly the applicable labels from this taxonomy:\n\n- `emergency_repair_services`: urgent, unsafe, or complete failure of HVAC, plumbing, electrical, or other building systems requiring immediate technician dispatch.\n- `routine_maintenance_requests`: non-urgent preventative maintenance, inspections, check-ups, or scheduled service requests when no active problem exists.\n- `facility_management_issues`: broad facility administration or coordination problems that are not already captured by a specific emergency or routine repair category. Do not assign this label merely because a building system is mentioned; a straightforward urgent HVAC failure is `emergency_repair_services`, not `facility_management_issues`.\n- `customer_feedback_and_complaints`: dissatisfaction, negative feedback, complaints about service, staff, accountability, or requests for correction/explanation.\n- `quality_and_safety_concerns`: concerns about product quality, chemical odors, missing certifications/labels, unsafe conditions, or ineffective products/methods.\n- `sustainability_and_environmental_practices`: eco-friendly claims, environmental stewardship, waste/recycling practices, or sustainable products/methods.\n- `specialized_cleaning_services`: messages involving cleaning products, cleaning methods, cleaning service quality, or specialized/eco-friendly cleaning, even if the main point is a complaint or sustainability concern.\n\nAssign all categories supported by the message text. Do not assign categories based only on generic courtesy, greetings, or company praise. Distinguish urgent failures from routine/preventative maintenance. A complaint can trigger multiple categories: for example, a complaint about non-eco-friendly cleaning products, chemical odors, and poor waste handling should include `customer_feedback_and_complaints`, `quality_and_safety_concerns`, `sustainability_and_environmental_practices`, and `specialized_cleaning_services`. A complete HVAC outage with an urgent dispatch request should be labeled `emergency_repair_services`, not `facility_management_issues`. A routine preventative HVAC/plumbing/electrical inspection with no current problem should be labeled `routine_maintenance_requests`. If no category applies, return an empty `categories` array. Output JSON only.",
+      "fields": [
+        {
+          "prefix": "Message:",
+          "description": "${message}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Categories:",
+          "description": "${categories}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
