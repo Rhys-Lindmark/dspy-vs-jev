@@ -162,6 +162,11 @@ def side_questions_page(out_path):
     lanes.append(lane_summary("sq_student", "Jev through DSPy",
                               "The 12 original questions as one dspy.Predict with typed outputs, sent to Jev by DSPy. No optimization",
                               sq["student"], test))
+    reanchor = json.loads((RESULTS / "reanchor.json").read_text()) if (RESULTS / "reanchor.json").exists() else None
+    if reanchor:
+        lanes.append(lane_summary("sq_reanchor", "Jev through DSPy + ReAnchor",
+                                  "The same Predict after DSPy's ReAnchor fitted a cut-off per category and a weight per label on the 132 train/val emails. No new questions",
+                                  reanchor, test))
     lanes.append(lane_summary("sq_program", "Jev through DSPy + side questions",
                               "The same Predict after SideQuestions, using the 132 train/val emails",
                               sq["program"], test))
@@ -190,6 +195,7 @@ def side_questions_page(out_path):
         "report": sq["report"],
         "optimization": sq["program"]["summary"]["optimization"],
         "changes": changes,
+        "reanchor": reanchor and {"report": reanchor["report"], "optimization": reanchor["summary"]["optimization"]},
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(page, separators=(",", ":")))

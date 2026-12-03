@@ -18,6 +18,7 @@ the same metric.
 | Jev, 7 questions rewritten | Questions wrong on 8+ train emails rewritten after reading the 66 train emails (`QUESTIONS_V2`); val checked once, then test | `run_jev.py --v2` (all three splits) |
 | Jev, rewritten + learned thresholds | The rewritten questions plus thresholds learned from train/val | `tune_jev.py --v2` |
 | Jev through DSPy | The 12 original questions as one `dspy.Predict` with `dspy.experimental` Choice/Noul outputs, on `dspy.LM("typesafe:jev-1.14.0")` | `run_side_questions.py` |
+| Jev through DSPy + ReAnchor | The same Predict after DSPy's `ReAnchor` fits a cut-off per category and a weight per label on the same 132 emails; no new questions, no LLM | `run_reanchor.py` |
 | Jev through DSPy + side questions | The same Predict after cmpnd's [SideQuestions](https://github.com/cmpnd-ai/dspy-side-questions) optimizer (reflection on DeepSeek V4.1 Flash) learns from the same 132 emails | `run_side_questions.py` |
 
 ## Run it
@@ -31,6 +32,7 @@ uv run python tune_jev.py                 # no API calls
 uv run python run_dspy.py baseline        # ~1 min, ~$0.02
 uv run python run_dspy.py gepa            # ~25 min, ~$0.23 on DeepSeek V4.1 Flash
 uv run python run_side_questions.py      # SideQuestions: compile on train/val, then test
+uv run python run_reanchor.py            # ReAnchor calibration only, ~1 min
 uv run python build_page.py --site out/  # writes out/intro/data.json and out/side-questions/data.json
 ```
 

@@ -1,0 +1,115 @@
+{
+  "traces": [],
+  "train": [],
+  "demos": [],
+  "signature": {
+    "instructions": "Read a support email sent to ProCare, a facilities company, and answer each question about it.",
+    "fields": [
+      {
+        "prefix": "Message:",
+        "description": "The email, with its subject line."
+      },
+      {
+        "prefix": "Urgency:",
+        "description": "How urgent is the request in `message`?"
+      },
+      {
+        "prefix": "Sentiment:",
+        "description": "What is the overall sentiment of the sender of `message`?"
+      },
+      {
+        "prefix": "Emergency Repair Services:",
+        "description": "Does `message` ask for an emergency repair?"
+      },
+      {
+        "prefix": "Routine Maintenance Requests:",
+        "description": "Does `message` ask for routine or scheduled maintenance?"
+      },
+      {
+        "prefix": "Quality And Safety Concerns:",
+        "description": "Does `message` raise a concern about the quality of work or about safety?"
+      },
+      {
+        "prefix": "Specialized Cleaning Services:",
+        "description": "Does `message` ask about specialized cleaning, such as deep cleaning, carpets, upholstery, windows or cleaning after an event?"
+      },
+      {
+        "prefix": "General Inquiries:",
+        "description": "Is `message` a general question about the company's services, policies or prices?"
+      },
+      {
+        "prefix": "Sustainability And Environmental Practices:",
+        "description": "Does `message` discuss sustainability or environmental practices?"
+      },
+      {
+        "prefix": "Training And Support Requests:",
+        "description": "Does `message` ask for training or support for the sender's own staff or team?"
+      },
+      {
+        "prefix": "Cleaning Services Scheduling:",
+        "description": "Does `message` ask to book, reschedule or cancel a cleaning service?"
+      },
+      {
+        "prefix": "Customer Feedback And Complaints:",
+        "description": "Does `message` give feedback or a complaint about service the sender already received?"
+      },
+      {
+        "prefix": "Facility Management Issues:",
+        "description": "Does `message` raise an issue with how the facility is run, such as space use, security, access or building systems?"
+      }
+    ]
+  },
+  "fields": {
+    "urgency": {
+      "weights": {
+        "low": 0.06,
+        "medium": 1.0,
+        "high": 14.7
+      }
+    },
+    "sentiment": {
+      "weights": {
+        "positive": 0.02,
+        "neutral": 1.9,
+        "negative": 0.01
+      }
+    },
+    "routine_maintenance_requests": {
+      "threshold": 0.94
+    },
+    "quality_and_safety_concerns": {
+      "threshold": 0.915
+    },
+    "general_inquiries": {
+      "threshold": 0.7
+    },
+    "sustainability_and_environmental_practices": {
+      "threshold": 0.94
+    },
+    "customer_feedback_and_complaints": {
+      "threshold": 0.97
+    },
+    "facility_management_issues": {
+      "threshold": 0.93
+    }
+  },
+  "lm": {
+    "_dspy_lm_class": "dspy.clients.lm.LM",
+    "model": "typesafe:jev-1.14.0",
+    "model_type": "auto",
+    "cache": true,
+    "num_retries": 3,
+    "temperature": null,
+    "max_tokens": null,
+    "finetuning_model": null,
+    "launch_kwargs": {},
+    "train_kwargs": {}
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
